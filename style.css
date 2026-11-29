@@ -50,17 +50,7 @@ border-spacing: 0;
     border-top-right-radius: 12px;
 }
 
-/* Angoli inferiori arrotondati */
-.table tbody tr:last-child td:first-child {
-    border-bottom-left-radius: 12px;
-}
-
-.table tbody tr:last-child td:last-child {
-    border-bottom-right-radius: 12px;
-}
-
 .table th {
-
     padding: 25px 20px;
     font-weight: 600;
     letter-spacing: 0.3px;
@@ -171,4 +161,25 @@ width: 8%;
 .elimina:hover {
     background-color: rgb(186, 3, 0);
 }
+
+.table tfoot td:first-child {
+    border-bottom-left-radius: 12px;
+    font-size: 22px;
+     text-align: right;
+    padding-right: 0px;
+    
+}
+
+.table tfoot td:last-child {
+    border-bottom-right-radius: 12px;
+}
+/* Riga del totale: stesso marrone scuro dell'intestazione */
+.table tfoot td {
+    background-color: rgb(133, 58, 4);
+    color: white;
+    font-weight: 600;
+    font-size: 22px;
+}
+
+
 

@@ -9,8 +9,9 @@ di un gioco di ruolo. Funziona nel browser, senza server né account.
 
 - Tabella con: tipo, quantità, nome, descrizione, note e peso (Kg)
 - Il bottone `+` aggiunge una riga
-- Il bottone `-` elimina la riga in cui si trova.
+- Il bottone `-` elimina la riga in cui si trova
 - Salva automaticamente nel browser (`localStorage`)
+- Mostra il totale del peso in una riga in fondo alla tabella
 
 ## Come usarla
 
@@ -33,8 +34,7 @@ o dispositivo la tabella risulta vuota.
 
 ## Da implementare
 
-- Mostrare il totale del peso sotto la tabella
-- Far andare a capo il testo lungo nelle celle".
+- Far andare a capo il testo lungo nelle celle
 - Esportare e importare i dati in un file `.json`
 - Filtrare o ordinare le righe per tipo o per nome
 - Rendere il layout adatto anche a schermi più piccoli

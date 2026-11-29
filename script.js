@@ -1,5 +1,6 @@
 const pulsante = document.getElementById("aggiungi-riga");
 const corpoTabella = document.querySelector("tbody");
+const cellaTotale = document.getElementById("totale-peso");
 
 // Categorie del menu "Tipo": per aggiungerne una, scriverla qui
 const tipi = ["arma", "armatura", "pozione"];
@@ -81,6 +82,22 @@ function aggiungiRiga() {
     return nuovaRiga;
 }
 
+// Somma quantità × peso di ogni riga e scrive il totale nella cella in fondo
+function totalePeso() {
+    let totale = 0;
+
+    corpoTabella.querySelectorAll("tr").forEach(riga => {
+        // Nella riga i campi numerici sono due: prima quantità, poi peso
+        const numeri = riga.querySelectorAll("input[type='number']");
+        const quantita = Number(numeri[0].value);
+        const pesoUnitario = Number(numeri[1].value);
+
+        totale += quantita * pesoUnitario;
+    });
+
+    // Arrotonda il numero a due cifre dopo il punto
+    cellaTotale.textContent = totale.toFixed(2) + " Kg";
+}
 
 // Legge tutti i campi della tabella e li salva nel browser
 function salva() {
@@ -97,7 +114,11 @@ function salva() {
     });
 
     localStorage.setItem(CHIAVE, JSON.stringify(dati));
+
+    // Ogni volta che i dati cambiano, aggiorna anche il totale
+    totalePeso();
 }
+
 
 // Ricrea le righe salvate e se non c'è nulla parte con una riga vuota
 function ripristina() {
@@ -126,7 +147,6 @@ function ripristina() {
         });
     });
 }
-
 
 // Un solo listener sul tbody (copre anche le righe create dopo):
 // se si clicca il - si elimina la riga di quel bottone
@@ -157,5 +177,6 @@ pulsante.addEventListener("click", () => {
 // Un solo listener sul tbody: salva ogni volta che si modifica un campo
 corpoTabella.addEventListener("input", salva);
 
-// All'apertura ricostruisce la tabella dai dati salvati
+// All'apertura ricostruisce la tabella dai dati salvati e calcola il totale
 ripristina();
+totalePeso();
