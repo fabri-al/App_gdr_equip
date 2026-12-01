@@ -12,6 +12,7 @@ di un gioco di ruolo. Funziona nel browser, senza server né account.
 - Il bottone `-` elimina la riga in cui si trova
 - Salva automaticamente nel browser (`localStorage`)
 - Mostra il totale del peso in una riga in fondo alla tabella
+- Il testo lungo nelle celle va a capo
 
 ## Come usarla
 
@@ -34,7 +35,6 @@ o dispositivo la tabella risulta vuota.
 
 ## Da implementare
 
-- Far andare a capo il testo lungo nelle celle
 - Esportare e importare i dati in un file `.json`
 - Filtrare o ordinare le righe per tipo o per nome
 - Rendere il layout adatto anche a schermi più piccoli

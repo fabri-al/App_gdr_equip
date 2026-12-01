@@ -32,6 +32,12 @@ function creaInput(tipo) {
     return input;
 }
 
+function creaTextArea() {
+    const area = document.createElement("textarea");
+    area.rows = 1; // parte con altezza di una riga, poi cresce con il testo
+    return area;
+}
+
 function creaCella(elemento) {
     const cella = document.createElement("td");
     cella.appendChild(elemento);
@@ -50,7 +56,7 @@ function creaRiga() {
 
     // Nome, descrizione e note: tre campi di testo
     for (let i = 0; i < 3; i++) {
-        riga.appendChild(creaCella(creaInput("text")));
+        riga.appendChild(creaCella(creaTextArea()));
     }
 
     const peso = creaInput("number");
@@ -82,6 +88,12 @@ function aggiungiRiga() {
     return nuovaRiga;
 }
 
+// Adatta l'altezza della textarea in base al testo che contiene
+function adattaAltezza(area) {
+    area.style.height = "auto";
+    area.style.height = area.scrollHeight + "px";
+}
+
 // Somma quantità × peso di ogni riga e scrive il totale nella cella in fondo
 function totalePeso() {
     let totale = 0;
@@ -106,8 +118,8 @@ function salva() {
     corpoTabella.querySelectorAll("tr").forEach(riga => {
         const valori = [];
 
-        // i bottoni non sono né select né input, quindi vengono saltati
-        riga.querySelectorAll("select, input").forEach(campo => {
+        // i bottoni non sono né select né input né textarea, quindi vengono saltati
+        riga.querySelectorAll("select, input, textarea").forEach(campo => {
             valori.push(campo.value);
         });
         dati.push(valori);
@@ -138,13 +150,19 @@ function ripristina() {
 
     dati.forEach(valori => {
         const riga = aggiungiRiga();
-        const campi = riga.querySelectorAll("select, input");
+        const campi = riga.querySelectorAll("select, input, textarea");
 
         valori.forEach((valore, i) => {
             if (campi[i]) {
                 campi[i].value = valore;
+
+                // Adatta l'altezza delle textarea al testo ripristinato
+                if (campi[i].tagName === "TEXTAREA") {
+                    adattaAltezza(campi[i]);
+                }
             }
         });
+
     });
 }
 
@@ -175,7 +193,13 @@ pulsante.addEventListener("click", () => {
 });
 
 // Un solo listener sul tbody: salva ogni volta che si modifica un campo
-corpoTabella.addEventListener("input", salva);
+corpoTabella.addEventListener("input", evento => {
+    if (evento.target.tagName === "TEXTAREA") {
+        adattaAltezza(evento.target);
+
+    }
+    salva();
+});
 
 // All'apertura ricostruisce la tabella dai dati salvati e calcola il totale
 ripristina();
