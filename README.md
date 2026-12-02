@@ -9,7 +9,7 @@ di un gioco di ruolo. Funziona nel browser, senza server né account.
 
 - Tabella con: tipo, quantità, nome, descrizione, note e peso (Kg)
 - Il bottone `+` aggiunge una riga
-- Il bottone `-` elimina la riga in cui si trova
+- Il bottone `-` elimina la riga in cui si trova, chiedendo la conferma
 - Salva automaticamente nel browser (`localStorage`)
 - Mostra il totale del peso in una riga in fondo alla tabella
 - Il testo lungo nelle celle va a capo
@@ -30,12 +30,16 @@ Le categorie del menu "Tipo" sono nell'array `tipi` in `script.js`.
 
 ## Limiti
 
-I dati restano nel browser in cui sono stati scritti. Cambiando browser
+- Nella tabella resta sempre almeno una riga: eliminando l'ultima, 
+viene svuotata e riportata ai valori iniziali.
+- I dati restano nel browser in cui sono stati scritti: cambiando browser
 o dispositivo la tabella risulta vuota.
 
 ## Da implementare
 
+- Sostituire la conferma di eliminazione con una finestra personalizzata
 - Esportare e importare i dati in un file `.json`
+- Possibilità di spostare a piacimento le righe
 - Filtrare o ordinare le righe per tipo o per nome
 - Rendere il layout adatto anche a schermi più piccoli
 - Gestire più schede (un personaggio per scheda)

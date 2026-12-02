@@ -34,7 +34,7 @@ function creaInput(tipo) {
 
 function creaTextArea() {
     const area = document.createElement("textarea");
-    area.rows = 1; // parte con altezza di una riga, poi cresce con il testo
+    area.rows = 1; // parte con altezza di base di una riga, poi cresce con il testo
     return area;
 }
 
@@ -54,7 +54,7 @@ function creaRiga() {
     quantita.value = 1;
     riga.appendChild(creaCella(quantita));
 
-    // Nome, descrizione e note: tre campi di testo
+    // nome, descrizione e note: tre campi di testo
     for (let i = 0; i < 3; i++) {
         riga.appendChild(creaCella(creaTextArea()));
     }
@@ -99,7 +99,7 @@ function totalePeso() {
     let totale = 0;
 
     corpoTabella.querySelectorAll("tr").forEach(riga => {
-        // Nella riga i campi numerici sono due: prima quantità, poi peso
+        // nella riga i campi numerici sono due: prima quantità, poi peso
         const numeri = riga.querySelectorAll("input[type='number']");
         const quantita = Number(numeri[0].value);
         const pesoUnitario = Number(numeri[1].value);
@@ -107,7 +107,7 @@ function totalePeso() {
         totale += quantita * pesoUnitario;
     });
 
-    // Arrotonda il numero a due cifre dopo il punto
+    // arrotonda il numero a due cifre dopo il punto
     cellaTotale.textContent = totale.toFixed(2) + " Kg";
 }
 
@@ -127,7 +127,7 @@ function salva() {
 
     localStorage.setItem(CHIAVE, JSON.stringify(dati));
 
-    // Ogni volta che i dati cambiano, aggiorna anche il totale
+    // ogni volta che i dati cambiano, aggiorna anche il totale
     totalePeso();
 }
 
@@ -156,7 +156,7 @@ function ripristina() {
             if (campi[i]) {
                 campi[i].value = valore;
 
-                // Adatta l'altezza delle textarea al testo ripristinato
+                // adatta l'altezza delle textarea al testo ripristinato
                 if (campi[i].tagName === "TEXTAREA") {
                     adattaAltezza(campi[i]);
                 }
@@ -172,14 +172,17 @@ corpoTabella.addEventListener("click", evento => {
     const elimina = evento.target.closest(".elimina");
     if (!elimina) return; // clic su altro: non fare nulla
 
+    // chiede la conferma per eliminare la riga: se si preme Annulla, non viene eliminata
+    if (!confirm("Eliminare la riga?")) return;
+
     elimina.closest("tr").remove();
 
-    // Il + sta nell'ultima riga: se è stata eliminata va rimesso
+    // il + sta nell'ultima riga: se è stata eliminata va rimesso
     const ultimaRiga = corpoTabella.lastElementChild;
     if (ultimaRiga) {
         ultimaRiga.lastElementChild.appendChild(pulsante);
     } else {
-        // Non è rimasta nessuna riga: ne crea una vuota
+        // non è rimasta nessuna riga: ne crea una vuota
         aggiungiRiga();
     }
 
@@ -196,7 +199,6 @@ pulsante.addEventListener("click", () => {
 corpoTabella.addEventListener("input", evento => {
     if (evento.target.tagName === "TEXTAREA") {
         adattaAltezza(evento.target);
-
     }
     salva();
 });
