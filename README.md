@@ -13,6 +13,7 @@ di un gioco di ruolo. Funziona nel browser, senza server né account.
 - Salva automaticamente nel browser (`localStorage`)
 - Mostra il totale del peso in una riga in fondo alla tabella
 - Il testo lungo nelle celle va a capo
+- I bottoni ▲ e ▼ spostano una riga in alto o in basso
 
 ## Come usarla
 
@@ -37,9 +38,9 @@ o dispositivo la tabella risulta vuota.
 
 ## Da implementare
 
+- Evidenziare per un attimo la riga appena spostata
 - Sostituire la conferma di eliminazione con una finestra personalizzata
 - Esportare e importare i dati in un file `.json`
-- Possibilità di spostare a piacimento le righe
 - Filtrare o ordinare le righe per tipo o per nome
 - Rendere il layout adatto anche a schermi più piccoli
 - Gestire più schede (un personaggio per scheda)

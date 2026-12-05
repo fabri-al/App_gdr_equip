@@ -119,7 +119,7 @@ table th:not(:last-child)::after{
 }
 
 #Descrizione {
- width: 32%;
+ width: 30%;
 }
 
 #Note{
@@ -138,17 +138,16 @@ width: 8%;
 
 /* Larghezza della colonna in cui sono presenti i pulsanti + e - */
 #aggiungi-elimina {
-    width: 10%;
+    width: 16%;
 }
 
 
-
-/* Bottoni + e - allineati al centro e con un po' di spazio tra loro */
-#aggiungi-riga, .elimina {
+/* Bottoni +, -, ▲ e ▼: allineati al centro e con un po' di spazio tra loro */
+#aggiungi-riga, .elimina, .su, .giu {
+    margin: 0 6px; 
     height: 30px;
     width: 30px;
     padding: 0;
-    margin: 0 10px;
     vertical-align: middle;
     cursor: pointer;
     background-color: rgb(0, 95, 154);
@@ -156,6 +155,11 @@ width: 8%;
     border: 2px solid rgb(3, 64, 102);
     border-radius: 8px;
     font-size: 18px;
+}
+
+/* Al passaggio del mouse, ▲ e ▼ diventano blu più scuro */
+.su:hover, .giu:hover {
+    background-color: rgb(3, 64, 102);
 }
 
 /* Al passaggio sopra con il puntatore del mouse, il pulsante diventa verde*/ 
@@ -186,5 +190,6 @@ width: 8%;
     font-size: 22px;
 }
 
-
-
+#totale-peso {
+    white-space: nowrap;
+}

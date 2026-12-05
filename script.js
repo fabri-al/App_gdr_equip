@@ -44,6 +44,15 @@ function creaCella(elemento) {
     return cella;
 }
 
+// Crea un bottone con testo, classe e suggerimento (usato per ▲, ▼ e -)
+function creaBottone(testo, classe, suggerimento) {
+    const bottone = document.createElement("button");
+    bottone.textContent = testo;
+    bottone.className = classe;
+    bottone.title = suggerimento;
+    return bottone;
+}
+
 // Crea una riga con i 6 campi (tipo, quantità, nome, descrizione, note, peso)
 function creaRiga() {
     const riga = document.createElement("tr");
@@ -68,24 +77,34 @@ function creaRiga() {
     return riga;
 }
 
-// Aggiunge una riga con i bottoni - e + e la restituisce.
-// Il - è nuovo in ogni riga; il + è un solo elemento e, aggiungendolo
+// Aggiunge una riga con i bottoni ▲, ▼, - e + e la restituisce.
+// ▲, ▼ e - sono nuovi in ogni riga; il + è un solo elemento e, aggiungendolo
 // alla nuova riga, si sposta lì (un elemento può stare in un solo posto)
 function aggiungiRiga() {
     const nuovaRiga = creaRiga();
-    const elimina = document.createElement("button");
-
-    elimina.textContent = "-";
-    elimina.className = "elimina";
-
     const cellaBottone = document.createElement("td");
 
-    cellaBottone.appendChild(elimina);
+    cellaBottone.appendChild(creaBottone("▲", "su", "Sposta su"));
+    cellaBottone.appendChild(creaBottone("▼", "giu", "Sposta giù"));
+    cellaBottone.appendChild(creaBottone("-", "elimina", "Elimina riga"));
     cellaBottone.appendChild(pulsante);
+
     nuovaRiga.appendChild(cellaBottone);
     corpoTabella.appendChild(nuovaRiga);
 
     return nuovaRiga;
+}
+
+// Il + deve stare nell'ultima riga: va rimesso dopo ogni eliminazione o spostamento
+function rimettiPulsante() {
+    const ultimaRiga = corpoTabella.lastElementChild;
+
+    if (ultimaRiga) {
+        ultimaRiga.lastElementChild.appendChild(pulsante);
+    } else {
+        // non è rimasta nessuna riga: ne crea una vuota
+        aggiungiRiga();
+    }
 }
 
 // Adatta l'altezza della textarea in base al testo che contiene
@@ -115,6 +134,7 @@ function totalePeso() {
 function salva() {
     const dati = [];
 
+    // le righe vengono lette nell'ordine in cui sono nella pagina, quindi si salva anche l'ordine
     corpoTabella.querySelectorAll("tr").forEach(riga => {
         const valori = [];
 
@@ -167,25 +187,32 @@ function ripristina() {
 }
 
 // Un solo listener sul tbody (copre anche le righe create dopo):
-// se si clicca il - si elimina la riga di quel bottone
+// gestisce i bottoni - (elimina), ▲ (su) e ▼ (giù) di ogni riga
 corpoTabella.addEventListener("click", evento => {
-    const elimina = evento.target.closest(".elimina");
-    if (!elimina) return; // clic su altro: non fare nulla
+    const riga = evento.target.closest("tr");
 
-    // chiede la conferma per eliminare la riga: se si preme Annulla, non viene eliminata
-    if (!confirm("Eliminare la riga?")) return;
+    if (evento.target.closest(".elimina")) {
+        // chiede la conferma per eliminare la riga: se si preme Annulla, non viene eliminata
+        if (!confirm("Eliminare la riga?")) return;
 
-    elimina.closest("tr").remove();
+        riga.remove();
+    } else if (evento.target.closest(".su")) {
+        // la riga passa davanti alla precedente; se è la prima, non fa nulla
+        const precedente = riga.previousElementSibling;
+        if (!precedente) return;
 
-    // il + sta nell'ultima riga: se è stata eliminata va rimesso
-    const ultimaRiga = corpoTabella.lastElementChild;
-    if (ultimaRiga) {
-        ultimaRiga.lastElementChild.appendChild(pulsante);
+        corpoTabella.insertBefore(riga, precedente);
+    } else if (evento.target.closest(".giu")) {
+        // la riga successiva passa davanti a questa; se è l'ultima, non fa nulla
+        const successiva = riga.nextElementSibling;
+        if (!successiva) return;
+
+        corpoTabella.insertBefore(successiva, riga);
     } else {
-        // non è rimasta nessuna riga: ne crea una vuota
-        aggiungiRiga();
+        return; // clic su altro: non fare nulla
     }
 
+    rimettiPulsante();
     salva();
 });
 
